@@ -35,7 +35,7 @@ impl Render for App {
                 .flex_col()
                 .p(px(2.0))
                 .bg(rgb(0x000000))
-                .font_family("mononoki")
+                .font_family(config.font_family.to_owned())
                 .text_color(rgb(0xffffff))
                 .children([
                     progress_bar(config, data),
@@ -49,7 +49,7 @@ impl Render for App {
 
 fn format_mods_gameplay(mods: &Mods) -> String {
     match mods.name.len() {
-        0 => mods.name.to_owned(),
+        0 => "".into(),
         _ => format!("+{}", mods.name)
     }
 }
@@ -77,8 +77,7 @@ fn beatmap_info(config: &Config, data: &Data) -> Div {
                 data.beatmap.artist,
                 data.beatmap.title,
             ),
-            format!("⚝{}/{} AR{} BPM{} OD{}",
-                data.beatmap.stats.stars.live,
+            format!("⚝{} AR{} BPM{} OD{}",
                 data.beatmap.stats.stars.total,
                 data.beatmap.stats.ar.converted,
                 data.beatmap.stats.bpm.common,

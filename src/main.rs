@@ -37,7 +37,7 @@ async fn main() {
         let app = cx.new(|_| app::App {
             data: None,
             data_receiver: rx,
-            config.to_owned()
+            config: config.to_owned()
         });
 
         cx.open_window(
@@ -46,8 +46,8 @@ async fn main() {
                     Bounds::centered(
                         None,
                         size(
-                            px(config.window_w as f32),
-                            px(config.window_h as f32)
+                            px(config.window_w),
+                            px(config.window_h)
                         ),
                         cx
                     )
