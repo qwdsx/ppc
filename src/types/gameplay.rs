@@ -1,4 +1,5 @@
 use serde::Deserialize;
+use struct_iterable::Iterable;
 
 #[derive(Deserialize, Debug, Clone)]
 pub struct Play {
@@ -18,7 +19,7 @@ pub struct Combo {
     pub max: u64,
 }
 
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Deserialize, Debug, Clone, Iterable)]
 pub struct Hits {
     #[serde(rename = "0")]
     pub _0: u64,
@@ -28,8 +29,6 @@ pub struct Hits {
     pub _100: u64,
     #[serde(rename = "300")]
     pub _300: u64,
-    #[serde(rename = "sliderBreaks")]
-    pub sliderbreaks: u64,
 }
 
 #[derive(Deserialize, Debug, Clone)]

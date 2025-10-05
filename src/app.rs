@@ -4,6 +4,7 @@ use std::sync::mpsc::Receiver;
 use gpui::{
     div, prelude::*, px, rgb, Context, Div, Window
 };
+use struct_iterable::Iterable;
 use crate::types::{config::Config, data::Data, gameplay::Mods};
 
 pub struct App {
@@ -37,11 +38,12 @@ impl Render for App {
                 .bg(rgb(0x000000))
                 .font_family(config.font_family.to_owned())
                 .text_color(rgb(0xffffff))
+                .gap_1()
                 .children([
                     progress_bar(config, data),
                     beatmap_info(config, data),
                     play_info(config, data),
-                    hit(config, data)
+                    hits(config, data)
                 ])
         } else { no_data() }
     }
@@ -71,7 +73,6 @@ fn beatmap_info(config: &Config, data: &Data) -> Div {
     div()
         .flex()
         .flex_col()
-        .gap_0()
         .children([
             format!("{} - {}",
                 data.beatmap.artist,
@@ -125,11 +126,35 @@ fn progress_bar(config: &Config, data: &Data) -> Div {
     }
 }
 
-fn hit(config: &Config, data: &Data) -> Div {
-    match config.enable_hit_count {
+fn hits(config: &Config, data: &Data) -> Div {
+        match config.enable_hit_count {
         true => {
+            let mut hits: Vec<Div> = vec![];
+            for (name, value) in data.play.hits.iter().rev() {
+                if let Some(v) = value.downcast_ref::<u64>() {
+                    hits.push(
+                        div()
+                            .flex()
+                            .flex_row()
+                            .px_2()
+                            .border_l_2()
+                            .w_4()
+                            .border_color(rgb(match name {
+                                "_0" => 0xff0000,
+                                "_50" => 0xff00ff,
+                                "_100" => 0x0000ff,
+                                "_300" => 0x00ff00,
+                                _ => 0xffffff
+                            }))
+                            .child(format!("{:?}", v))
+                    );
+                }
+            };
             div()
-        }
+                .flex()
+                .flex_col()
+                .children(hits)
+        },
         false => { div() }
     }
 }
