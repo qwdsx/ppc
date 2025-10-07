@@ -5,7 +5,9 @@ use gpui::{
     div, prelude::*, px, rgb, Context, Div, Window
 };
 use struct_iterable::Iterable;
-use crate::types::{config::Config, data::Data, gameplay::Mods};
+use crate::types::{data::Data, gameplay::Mods};
+
+use crate::config::Config;
 
 pub struct App {
     pub data: Option<Data>,
@@ -127,7 +129,7 @@ fn progress_bar(config: &Config, data: &Data) -> Div {
 }
 
 fn hits(config: &Config, data: &Data) -> Div {
-        match config.enable_hit_count {
+    match config.enable_hit_count {
         true => {
             let mut hits: Vec<Div> = vec![];
             for (name, value) in data.play.hits.iter().rev() {

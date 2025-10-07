@@ -3,26 +3,22 @@ use futures_util::StreamExt;
 use tokio_tungstenite::connect_async;
 
 use gpui::{
-    prelude::*,
-    px,
-    size,
-    App,
-    Application,
-    Bounds,
-    WindowBounds,
-    WindowOptions
+    prelude::*, px, size, App, Application, Bounds, TitlebarOptions, WindowBounds, WindowOptions
 };
 
 mod types;
 mod app;
 
-use crate::types::{config::Config, data::Data};
+mod config;
+use config::Config;
+
+use crate::types::data::Data;
 
 #[tokio::main]
-async fn main() {
+async fn main() -> anyhow::Result<()> {
     let (tx, rx) = mpsc::channel::<Data>();
 
-    let config = Config::default();
+    let config = Config::load()?;
 
     tokio::spawn(async move {
         loop {
@@ -52,6 +48,11 @@ async fn main() {
                         cx
                     )
                 )),
+                titlebar: Some(TitlebarOptions {
+                    title: Some("ppc".into()),
+
+                    ..Default::default()
+                }),
                 app_id: Some("ppc".into()),
                 ..Default::default()
             },
@@ -59,6 +60,8 @@ async fn main() {
         )
         .unwrap();
     });
+
+    Ok(())
 }
 
 pub async fn stream_data(ws_url: &str) -> Result<Data, Box<dyn std::error::Error>> {
