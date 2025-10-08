@@ -15,7 +15,7 @@ pub struct Config {
 impl Config {
     pub fn load() -> Result<Self, Box<figment::Error>> {
         let proj_dirs =
-            ProjectDirs::from("", "", "KeyOverlay").expect("Unable find home directory");
+            ProjectDirs::from("", "", "ppc").expect("Unable find home directory");
         let config_file = proj_dirs.config_dir().join("config.toml");
 
         Figment::from(Serialized::defaults(Config::default()))
@@ -30,8 +30,8 @@ impl Default for Config {
         Self {
             window_h: 250.,
             window_w: 500.,
-            enable_progress_bar: true,
-            enable_hit_count: true,
+            enable_progress_bar: false,
+            enable_hit_count: false,
             sleep_ms: 500,
             font_family: "".into()
         }
